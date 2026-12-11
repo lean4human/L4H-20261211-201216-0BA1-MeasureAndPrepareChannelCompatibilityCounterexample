@@ -24,6 +24,30 @@
           "value": "这个反例表明，即使两条测量并制备信道有联合信道，也可能无法通过一次测量和随后的状态制备来实现这两条信道的联合操作。"
         }
       },
+      "review": {
+        "boundary_cases": "Strict positivity excludes zero-dimensional spaces. An empty measurement sums to zero and cannot sum to the identity on a nonzero input.",
+        "correspondence": {
+          "conclusion": "There exists a joint channel with the prescribed marginals, and every joint channel for that pair lacks a measure-and-prepare representation.",
+          "correspondence": "Lean encodes complex linear maps by Choi matrices. Evaluating the channel formula on input matrix units gives the transposed effect entry, and tracing each output gives the corresponding matrix marginal condition.",
+          "definitions": "Section Two gives the unnormalized input-first Choi representation, the finite measure-and-prepare representation and compatibility by the two output partial traces.",
+          "hypotheses": "The input and both outputs are nonzero finite-dimensional complex spaces. Both selected marginals are quantum channels admitting finite measurement and state preparation.",
+          "reviewer": "site-review-oGWQiFpwth1beH4l20TirNw0k0lTA31oBKTbl6ZjFhM",
+          "scope": "The existential conclusion gives the negative answer to the authors’ general question. Their qubit construction witnesses it, with arbitrary density operators allowed on the joint output.",
+          "source_statement": "Section Four poses the question, Result Two states the existential counterexample and Example Fifteen proves it in the first arXiv version."
+        },
+        "dependencies": "The correspondence uses Equation Twenty-Eight, Definition Seven and Equation Thirty-Four, and Definition Ten and Equation Thirty-Eight. The proof is Example Fifteen, Equations Sixty-Four through Seventy-Seven.",
+        "domains": "Three independent positive finite dimensions specify the shared input and the two outputs over the complex numbers. Paired indices specify the tensor-product output.",
+        "evidence": {
+          "audit_sha256": "525a7b5217202e407ea655d29df59c6b0f8cb11a803e66b4d302fcdc5d36dce9",
+          "owner_pull_request": 1,
+          "proposal_sha256": "17c60ec6fce3b7dd59bdb1059da97f45fa73d235d5463f891ad1a5e12dd6b38c"
+        },
+        "nonvacuity": "The paper supplies compatible qubit marginals of the required form and an explicit joint channel with those marginals.",
+        "preparer": "site-publication-5c1327820ea57289f2e97b41b94cc31b5bcc7957",
+        "reviewer": "site-review-oGWQiFpwth1beH4l20TirNw0k0lTA31oBKTbl6ZjFhM",
+        "source_sha256": "bae4cd58114816bbe9701c0e902e22fa4b0968e06e909cd5210d7b99eb91b49c",
+        "target_digest": "1c489091013dadb4e48e3a723cc65ae78cee46ddbedfa4151c6e73706e07d544"
+      },
       "source": {
         "authors": [
           "Mark Girard",
@@ -36,7 +60,7 @@
         "revision": "5c1327820ea57289f2e97b41b94cc31b5bcc7957",
         "sha256": "bae4cd58114816bbe9701c0e902e22fa4b0968e06e909cd5210d7b99eb91b49c"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "1c489091013dadb4e48e3a723cc65ae78cee46ddbedfa4151c6e73706e07d544"
     }
   }
