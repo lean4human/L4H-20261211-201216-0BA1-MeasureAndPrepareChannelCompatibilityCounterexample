@@ -1,0 +1,113 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Show that there exist nonzero finite-dimensional complex Hilbert spaces $X$, $Y_1$ and $Y_2$ and measure-and-prepare channels $\\Phi_1\\colon\\mathcal L(X)\\to\\mathcal L(Y_1)$ and $\\Phi_2\\colon\\mathcal L(X)\\to\\mathcal L(Y_2)$ with the following properties.",
+      "id": "spaces",
+      "lean_fragment": "  ∃ (x y₁ y₂ : ℕ), 0 < x ∧ 0 < y₁ ∧ 0 < y₂ ∧\n    ∃ (J₁ : Choi x (Fin y₁)) (J₂ : Choi x (Fin y₂)),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Here $\\mathcal L(X)$ is the algebra of linear operators on $X$. A quantum channel is a complex-linear, completely positive, trace-preserving map. A channel $\\Psi\\colon\\mathcal L(X)\\to\\mathcal L(Y)$ is measure-and-prepare if there are a finite positive operator-valued measure $(M_i)_{i=1}^m$ on $X$ and density operators $(\\rho_i)_{i=1}^m$ on $Y$ such that",
+      "id": "channels",
+      "lean_fragment": "  let IsChannel (inputDim : ℕ) (output : Type) [Fintype output] [DecidableEq output]\n      (J : Choi inputDim output) : Prop :=\n    J.PosSemidef ∧\n      ∀ a b : Fin inputDim,\n        (∑ c : output, J (a, c) (b, c)) = (if a = b then 1 else 0)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Here $\\mathcal L(X)$ is the algebra of linear operators on $X$. A quantum channel is a complex-linear, completely positive, trace-preserving map. A channel $\\Psi\\colon\\mathcal L(X)\\to\\mathcal L(Y)$ is measure-and-prepare if there are a finite positive operator-valued measure $(M_i)_{i=1}^m$ on $X$ and density operators $(\\rho_i)_{i=1}^m$ on $Y$ such that\n$$\nM_i\\succeq 0,\\qquad \\sum_{i=1}^m M_i=I_X,\\qquad\n\\rho_i\\succeq 0,\\qquad \\operatorname{Tr}(\\rho_i)=1,\n$$",
+      "id": "measurement-and-states",
+      "lean_fragment": "    ∃ (outcomes : ℕ) (effects : Fin outcomes → Matrix (Fin inputDim) (Fin inputDim) ℂ)\n      (states : Fin outcomes → Matrix output output ℂ),\n      (∀ i, (effects i).PosSemidef) ∧\n      (∑ i, effects i) = 1 ∧\n      (∀ i, (states i).PosSemidef ∧ Matrix.trace (states i) = 1) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "and for every $A\\in\\mathcal L(X)$,\n$$\n\\Psi(A)=\\sum_{i=1}^{m}\\operatorname{Tr}(M_i A)\\,\\rho_i.\n$$\nFor a joint channel, the same definition uses $Y=Y_1\\otimes Y_2$. Each prepared state may be any density operator on the joint output space.",
+      "id": "measure-and-prepare-action",
+      "lean_fragment": "      (∀ (a b : Fin inputDim) (c d : output),\n        J (a, c) (b, d) = ∑ i : Fin outcomes, effects i b a * states i c d)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "1. There exists a quantum channel $\\Gamma\\colon\\mathcal L(X)\\to\\mathcal L(Y_1\\otimes Y_2)$ such that for every $A\\in\\mathcal L(X)$,\n   $$\n   \\operatorname{Tr}_{Y_2}\\bigl(\\Gamma(A)\\bigr)=\\Phi_1(A),\\qquad\n   \\operatorname{Tr}_{Y_1}\\bigl(\\Gamma(A)\\bigr)=\\Phi_2(A).\n   $$",
+      "id": "marginals",
+      "lean_fragment": "  let IsJoint (x y₁ y₂ : ℕ) (J₁ : Choi x (Fin y₁)) (J₂ : Choi x (Fin y₂))\n      (joint : Choi x (Fin y₁ × Fin y₂)) : Prop :=\n    IsChannel x (Fin y₁ × Fin y₂) joint ∧\n      (∀ (a b : Fin x) (c d : Fin y₁),\n        (∑ e : Fin y₂, joint (a, (c, e)) (b, (d, e))) = J₁ (a, c) (b, d)) ∧\n      (∀ (a b : Fin x) (c d : Fin y₂),\n        (∑ e : Fin y₁, joint (a, (e, c)) (b, (e, d))) = J₂ (a, c) (b, d))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "1. There exists a quantum channel $\\Gamma\\colon\\mathcal L(X)\\to\\mathcal L(Y_1\\otimes Y_2)$ such that for every $A\\in\\mathcal L(X)$,\n   $$\n   \\operatorname{Tr}_{Y_2}\\bigl(\\Gamma(A)\\bigr)=\\Phi_1(A),\\qquad\n   \\operatorname{Tr}_{Y_1}\\bigl(\\Gamma(A)\\bigr)=\\Phi_2(A).\n   $$",
+      "id": "compatibility",
+      "lean_fragment": "      IsChannel x (Fin y₁) J₁ ∧ IsMeasurePrepare x (Fin y₁) J₁ ∧\n      IsChannel x (Fin y₂) J₂ ∧ IsMeasurePrepare x (Fin y₂) J₂ ∧\n      (∃ joint, IsJoint x y₁ y₂ J₁ J₂ joint) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "2. Every quantum channel $\\Gamma$ with these two marginals fails to be measure-and-prepare.",
+      "id": "measure-and-prepare-joints-excluded",
+      "lean_fragment": "      (∀ joint, IsJoint x y₁ y₂ J₁ J₂ joint →\n        ¬ IsMeasurePrepare x (Fin y₁ × Fin y₂) joint)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-5c1327820ea57289f2e97b41b94cc31b5bcc7957",
+  "reading": {
+    "en": {
+      "contribution": "The target asserts the existence of two compatible measure-and-prepare channels for which every joint channel lacks a measure-and-prepare representation. It requires actual compatibility and allows arbitrary density operators as joint preparations.",
+      "credit": "Mark Girard, Martin Plávala and Jamie Sikora posed the question and established the counterexample in the first arXiv version of their paper. Example Fifteen supplies two qubit channels, a joint channel and a certificate excluding all measure-and-prepare joint channels.",
+      "motivation": "A compatible pair of quantum channels has a joint implementation. The authors ask whether one finite measurement followed by state preparation always suffices for a joint implementation when both marginals already have such implementations.",
+      "statement": "Can every compatible pair of measure-and-prepare quantum channels be realized as the marginals of a measure-and-prepare channel? Prove the negative answer given by Girard, Plávala and Sikora.\n\nShow that there exist nonzero finite-dimensional complex Hilbert spaces $X$, $Y_1$ and $Y_2$ and measure-and-prepare channels $\\Phi_1\\colon\\mathcal L(X)\\to\\mathcal L(Y_1)$ and $\\Phi_2\\colon\\mathcal L(X)\\to\\mathcal L(Y_2)$ with the following properties.\n\n1. There exists a quantum channel $\\Gamma\\colon\\mathcal L(X)\\to\\mathcal L(Y_1\\otimes Y_2)$ such that for every $A\\in\\mathcal L(X)$,\n   $$\n   \\operatorname{Tr}_{Y_2}\\bigl(\\Gamma(A)\\bigr)=\\Phi_1(A),\\qquad\n   \\operatorname{Tr}_{Y_1}\\bigl(\\Gamma(A)\\bigr)=\\Phi_2(A).\n   $$\n2. Every quantum channel $\\Gamma$ with these two marginals fails to be measure-and-prepare.",
+      "title": "Compatible measure-and-prepare channels without a measure-and-prepare joint channel"
+    },
+    "zh": {
+      "contribution": "冻结目标陈述反例的存在性，要求两条测量并制备边缘信道确有一条联合信道，并排除对这两个边缘的任何联合信道采用有限测量和随后的状态制备。联合输出的制备态可以是任意密度算子。",
+      "credit": "Mark Girard、Martin Plávala 和 Jamie Sikora 在论文首个 arXiv 版本中提出并回答这个问题。例十五构造了两条二能级边缘信道和一条联合信道，并排除了所有测量并制备的联合信道。",
+      "motivation": "相容的两条量子信道可以由一条联合信道实现。作者询问，两条边缘信道各自可通过有限测量和随后的状态制备实现时，联合信道是否总能采用同样的方式。",
+      "statement": "每一对相容的测量并制备量子信道都能成为某个测量并制备信道的边缘信道吗？证明 Girard、Plávala 和 Sikora 得出的否定结论。\n\n证明存在非零有限维复希尔伯特空间 $X$、$Y_1$ 和 $Y_2$，以及两条测量并制备信道 $\\Phi_1\\colon\\mathcal L(X)\\to\\mathcal L(Y_1)$ 和 $\\Phi_2\\colon\\mathcal L(X)\\to\\mathcal L(Y_2)$，满足以下条件。\n\n1. 存在量子信道 $\\Gamma\\colon\\mathcal L(X)\\to\\mathcal L(Y_1\\otimes Y_2)$，对每个 $A\\in\\mathcal L(X)$ 均有\n   $$\n   \\operatorname{Tr}_{Y_2}\\bigl(\\Gamma(A)\\bigr)=\\Phi_1(A),\\qquad\n   \\operatorname{Tr}_{Y_1}\\bigl(\\Gamma(A)\\bigr)=\\Phi_2(A).\n   $$\n2. 每一条以这两条信道为边缘信道的量子信道 $\\Gamma$ 都不属于测量并制备信道。",
+      "title": "相容的测量并制备信道可以没有测量并制备的联合信道"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-201216-0BA1-MeasureAndPrepareChannelCompatibilityCounterexample",
+  "review_scope": {
+    "boundary_cases": "Strict positivity excludes zero-dimensional spaces. An empty measurement sums to zero and cannot sum to the identity on a nonzero input.",
+    "correspondence": {
+      "conclusion": "There exists a joint channel with the prescribed marginals, and every joint channel for that pair lacks a measure-and-prepare representation.",
+      "correspondence": "Lean encodes complex linear maps by Choi matrices. Evaluating the channel formula on input matrix units gives the transposed effect entry, and tracing each output gives the corresponding matrix marginal condition.",
+      "definitions": "Section Two gives the unnormalized input-first Choi representation, the finite measure-and-prepare representation and compatibility by the two output partial traces.",
+      "hypotheses": "The input and both outputs are nonzero finite-dimensional complex spaces. Both selected marginals are quantum channels admitting finite measurement and state preparation.",
+      "reviewer": "site-review-oGWQiFpwth1beH4l20TirNw0k0lTA31oBKTbl6ZjFhM",
+      "scope": "The existential conclusion gives the negative answer to the authors’ general question. Their qubit construction witnesses it, with arbitrary density operators allowed on the joint output.",
+      "source_statement": "Section Four poses the question, Result Two states the existential counterexample and Example Fifteen proves it in the first arXiv version."
+    },
+    "dependencies": "The correspondence uses Equation Twenty-Eight, Definition Seven and Equation Thirty-Four, and Definition Ten and Equation Thirty-Eight. The proof is Example Fifteen, Equations Sixty-Four through Seventy-Seven.",
+    "domains": "Three independent positive finite dimensions specify the shared input and the two outputs over the complex numbers. Paired indices specify the tensor-product output.",
+    "nonvacuity": "The paper supplies compatible qubit marginals of the required form and an explicit joint channel with those marginals.",
+    "preparer": "site-publication-5c1327820ea57289f2e97b41b94cc31b5bcc7957",
+    "reviewer": "site-review-oGWQiFpwth1beH4l20TirNw0k0lTA31oBKTbl6ZjFhM",
+    "source_sha256": "bae4cd58114816bbe9701c0e902e22fa4b0968e06e909cd5210d7b99eb91b49c",
+    "target_digest": "1c489091013dadb4e48e3a723cc65ae78cee46ddbedfa4151c6e73706e07d544"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Mark Girard",
+      "Martin Plávala",
+      "Jamie Sikora"
+    ],
+    "locator": "The opening of Section Four on page sixteen poses the question. Example Fifteen in Subsection Four point Three, pages eighteen through twenty, proves the counterexample.",
+    "path": "README.md",
+    "prior_credit": "Mark Girard, Martin Plávala and Jamie Sikora posed the question and proved the counterexample for qubit input and output spaces in Example Fifteen.",
+    "revision": "5c1327820ea57289f2e97b41b94cc31b5bcc7957",
+    "sha256": "bae4cd58114816bbe9701c0e902e22fa4b0968e06e909cd5210d7b99eb91b49c"
+  },
+  "source_digest": "bae4cd58114816bbe9701c0e902e22fa4b0968e06e909cd5210d7b99eb91b49c",
+  "sources": {
+    "README.md": {
+      "sha256": "bae4cd58114816bbe9701c0e902e22fa4b0968e06e909cd5210d7b99eb91b49c"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators ComplexOrder MatrixOrder\n\ndef wishpool_target_prop : Prop :=\n  let Choi (inputDim : ℕ) (output : Type) :=\n    Matrix (Fin inputDim × output) (Fin inputDim × output) ℂ\n  let IsChannel (inputDim : ℕ) (output : Type) [Fintype output] [DecidableEq output]\n      (J : Choi inputDim output) : Prop :=\n    J.PosSemidef ∧\n      ∀ a b : Fin inputDim,\n        (∑ c : output, J (a, c) (b, c)) = (if a = b then 1 else 0)\n  let IsMeasurePrepare (inputDim : ℕ) (output : Type) [Fintype output]\n      [DecidableEq output] (J : Choi inputDim output) : Prop :=\n    ∃ (outcomes : ℕ) (effects : Fin outcomes → Matrix (Fin inputDim) (Fin inputDim) ℂ)\n      (states : Fin outcomes → Matrix output output ℂ),\n      (∀ i, (effects i).PosSemidef) ∧\n      (∑ i, effects i) = 1 ∧\n      (∀ i, (states i).PosSemidef ∧ Matrix.trace (states i) = 1) ∧\n      (∀ (a b : Fin inputDim) (c d : output),\n        J (a, c) (b, d) = ∑ i : Fin outcomes, effects i b a * states i c d)\n  let IsJoint (x y₁ y₂ : ℕ) (J₁ : Choi x (Fin y₁)) (J₂ : Choi x (Fin y₂))\n      (joint : Choi x (Fin y₁ × Fin y₂)) : Prop :=\n    IsChannel x (Fin y₁ × Fin y₂) joint ∧\n      (∀ (a b : Fin x) (c d : Fin y₁),\n        (∑ e : Fin y₂, joint (a, (c, e)) (b, (d, e))) = J₁ (a, c) (b, d)) ∧\n      (∀ (a b : Fin x) (c d : Fin y₂),\n        (∑ e : Fin y₁, joint (a, (e, c)) (b, (e, d))) = J₂ (a, c) (b, d))\n  ∃ (x y₁ y₂ : ℕ), 0 < x ∧ 0 < y₁ ∧ 0 < y₂ ∧\n    ∃ (J₁ : Choi x (Fin y₁)) (J₂ : Choi x (Fin y₂)),\n      IsChannel x (Fin y₁) J₁ ∧ IsMeasurePrepare x (Fin y₁) J₁ ∧\n      IsChannel x (Fin y₂) J₂ ∧ IsMeasurePrepare x (Fin y₂) J₂ ∧\n      (∃ joint, IsJoint x y₁ y₂ J₁ J₂ joint) ∧\n      (∀ joint, IsJoint x y₁ y₂ J₁ J₂ joint →\n        ¬ IsMeasurePrepare x (Fin y₁ × Fin y₂) joint)\n",
+    "state": "preparing",
+    "target_digest": "1c489091013dadb4e48e3a723cc65ae78cee46ddbedfa4151c6e73706e07d544"
+  },
+  "target_id": "proposition"
+}

@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Each dimension can be one in the quantified domain. The proposition requires a witness somewhere in the positive domain.",
+      "clause": "spaces",
+      "conclusion": "Both marginal channels have the chosen common input and their own independently specified output spaces.",
+      "definitions": "Orthonormal bases identify the three finite complex Hilbert spaces with finite coordinate spaces and the joint output basis with pairs of output indices.",
+      "dependencies": "The coordinate description uses finite complex matrices, the tensor product basis and the Choi representation from Equation Twenty-Eight.",
+      "hypotheses": "The three strict inequalities encode exactly that the input and the two output spaces are nonzero.",
+      "nonvacuity": "Example Fifteen realizes the three dimensions simultaneously with a two-dimensional space in each slot.",
+      "quantifiers": "The common input dimension and both output dimensions are chosen existentially and independently before the two marginal matrices.",
+      "scope_and_credit": "The three qubit spaces in Girard, Plávala and Sikora’s Example Fifteen witness the existential scope of their Result Two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Diagonal input indices give unit entries and off-diagonal indices give zero, implementing trace preservation on the entire matrix-unit basis.",
+      "clause": "channels",
+      "conclusion": "The predicate specifies exactly the quantum channels of the source, including those whose output is the tensor product.",
+      "definitions": "For an unnormalized input-first Choi matrix, complete positivity is positive semidefiniteness and trace preservation is output partial trace equal to the input identity.",
+      "dependencies": "Equation Twenty-Eight and its subsequent Choi properties justify the equivalence with the complex-linear channel definition.",
+      "hypotheses": "Both positivity and the trace condition are imposed on the marginal and joint complex-linear maps through their Choi matrices.",
+      "nonvacuity": "Example Fifteen gives channel marginals and a positive definite joint Choi matrix whose specified marginals ensure trace preservation.",
+      "quantifiers": "The Choi criterion applies separately to each marginal and to any candidate joint, with the output trace identity checked for every input index pair.",
+      "scope_and_credit": "The predicate uses the Choi representation adopted by the paper authors in Section Two and Example Fifteen.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The input identity is nonzero, so the empty measurement cannot satisfy completeness. Zero effects are permitted by positive semidefiniteness.",
+      "clause": "measurement-and-states",
+      "conclusion": "The first three conjuncts of the predicate give precisely the finite measurement and density-state conditions in both languages.",
+      "definitions": "A finite positive operator-valued measure consists of positive semidefinite effects summing to the input identity. A density matrix is positive semidefinite with unit trace.",
+      "dependencies": "The source gives POVM normalization in Equation Thirty-Two and the measure-and-prepare data in Definition Seven and Equation Thirty-Four.",
+      "hypotheses": "The measurement effects act on the common input, and the density matrices act on the output space of the channel under consideration.",
+      "nonvacuity": "Example Fifteen uses the two-by-two separability criterion to identify measure-and-prepare marginals.",
+      "quantifiers": "Each application permits its own finite outcome count, effect family and state family, with positivity and state normalization quantified over every outcome.",
+      "scope_and_credit": "The families are those of Definition Seven, applied to each marginal output and to the full tensor-product output.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Joint prepared states range over all density matrices on the tensor product, including states entangled between the two outputs.",
+      "clause": "measure-and-prepare-action",
+      "conclusion": "The entrywise Choi identity is equivalent to the linear-map identity because the input matrix units span all operators over the complex numbers.",
+      "definitions": "Tracing an effect times the input matrix unit with row a and column b gives the effect entry in row b and column a. This is the input transpose in Choi coordinates.",
+      "dependencies": "Equation Twenty-Eight gives the input-first blocks and Definition Seven gives the trace-pairing action on every input operator.",
+      "hypotheses": "The preceding conjuncts constrain these same measurement effects and prepared states by positivity and normalization.",
+      "nonvacuity": "The paper’s marginal Choi matrices admit the stated representations. Its joint exclusion applies to every allowed finite representation.",
+      "quantifiers": "One finite effect and state family must give the chosen channel on every input operator, hence on every input matrix unit and output entry.",
+      "scope_and_credit": "This is the authors’ measure-and-prepare formula in their unnormalized Choi convention.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The sums run over the appropriate traced factor for independent output dimensions, including dimension one.",
+      "clause": "marginals",
+      "conclusion": "Tracing over the second output gives the first marginal and tracing over the first gives the second marginal, in the order of the manuscript.",
+      "definitions": "The repeated second output index is summed to retain the first factor. The repeated first output index is summed to retain the second factor.",
+      "dependencies": "Definition Ten and Equation Thirty-Eight prescribe the two output traces; the Choi convention gives the corresponding componentwise identities.",
+      "hypotheses": "The joint matrix also satisfies the channel conditions on the shared input and the full tensor-product output.",
+      "nonvacuity": "The joint matrix in Equation Sixty-Six has both specified partial traces, as stated before Equation Sixty-Seven.",
+      "quantifiers": "The two equalities cover all input matrix units and all entries in each retained output. Linearity transfers them to every input operator.",
+      "scope_and_credit": "These are the paper authors’ marginal conditions for a compatibilizer on the shared input.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The witness may be any channel to the tensor product, including a channel with a positive definite Choi matrix.",
+      "clause": "compatibility",
+      "conclusion": "The existential conjunct proves that the pair is genuinely compatible, so the exclusion of measure-and-prepare realizations concerns an existing joint implementation.",
+      "definitions": "Existence of a joint channel with the two required marginal identities is compatibility in Definition Ten.",
+      "dependencies": "The compatibility clause uses Definition Ten, the Choi criteria after Equation Twenty-Eight and the joint witness of Example Fifteen.",
+      "hypotheses": "Both marginals must satisfy the quantum-channel and measure-and-prepare predicates before joint existence is asserted.",
+      "nonvacuity": "The proof exhibits a joint matrix in Equation Sixty-Six and establishes positive definiteness through Equation Sixty-Seven.",
+      "quantifiers": "One joint channel is existentially required for the same two fixed marginal channels used in the final universal clause.",
+      "scope_and_credit": "This clause captures the compatibility half of Girard, Plávala and Sikora’s Result Two and Example Fifteen.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The PPT requirement used in the paper is across input versus full output. It applies even when a prepared state is entangled internally across the two outputs.",
+      "clause": "measure-and-prepare-joints-excluded",
+      "conclusion": "The universal clause excludes every measure-and-prepare compatibilizer and completes the existential counterexample.",
+      "definitions": "The joint measure-and-prepare predicate concerns the split between the input and the entire tensor-product output.",
+      "dependencies": "Equations Sixty-Eight through Seventy-Seven pair the PPT condition with a positive semidefinite adjoint-trace sum and a negative fixed marginal pairing.",
+      "hypotheses": "The implication takes as premise that the candidate is a quantum channel with the two prescribed marginals.",
+      "nonvacuity": "The separate existential conjunct supplies a member of the class of joints, so the universal exclusion is nonvacuous.",
+      "quantifiers": "Every joint Choi matrix for the chosen pair is considered, and the negated predicate excludes every admissible finite decomposition of each joint.",
+      "scope_and_credit": "The original authors establish the complete negative answer in Example Fifteen. The frozen target states that counterexample affirmatively.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "17c60ec6fce3b7dd59bdb1059da97f45fa73d235d5463f891ad1a5e12dd6b38c",
+  "repository": "lean4human/L4H-20261211-201216-0BA1-MeasureAndPrepareChannelCompatibilityCounterexample",
+  "reviewer_operation": "site-review-oGWQiFpwth1beH4l20TirNw0k0lTA31oBKTbl6ZjFhM",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen text states the full existential counterexample from Result Two and Example Fifteen in response to the question in Section Four. The clauses cover all three dimensions, the channel condition, the finite measurement and density data, the action on every input operator, both ordered marginal identities, existence of an ordinary joint channel and exclusion of a measure-and-prepare representation for every joint channel of the same pair. The paper uses three two-dimensional spaces, establishes measure-and-prepare marginals, exhibits a joint channel, and gives a partial-transpose certificate excluding every measure-and-prepare joint channel.",
+  "source_digest": "bae4cd58114816bbe9701c0e902e22fa4b0968e06e909cd5210d7b99eb91b49c",
+  "target_id": "proposition"
+}
