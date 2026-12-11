@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-201216-0BA1-MeasureAndPrepareChannelCompatibilityCounterexample",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "reading": {
+        "en": {
+          "statement": "Can every compatible pair of measure-and-prepare quantum channels be realized as the marginals of a measure-and-prepare channel? Prove the negative answer given by Girard, Plávala and Sikora.\n\nShow that there exist nonzero finite-dimensional complex Hilbert spaces $X$, $Y_1$ and $Y_2$ and measure-and-prepare channels $\\Phi_1\\colon\\mathcal L(X)\\to\\mathcal L(Y_1)$ and $\\Phi_2\\colon\\mathcal L(X)\\to\\mathcal L(Y_2)$ with the following properties.\n\n1. There exists a quantum channel $\\Gamma\\colon\\mathcal L(X)\\to\\mathcal L(Y_1\\otimes Y_2)$ such that for every $A\\in\\mathcal L(X)$,\n   $$\n   \\operatorname{Tr}_{Y_2}\\bigl(\\Gamma(A)\\bigr)=\\Phi_1(A),\\qquad\n   \\operatorname{Tr}_{Y_1}\\bigl(\\Gamma(A)\\bigr)=\\Phi_2(A).\n   $$\n2. Every quantum channel $\\Gamma$ with these two marginals fails to be measure-and-prepare.",
+          "title": "Compatible measure-and-prepare channels without a measure-and-prepare joint channel",
+          "value": "The counterexample establishes that the existence of a joint channel for two measure-and-prepare channels does not guarantee a joint implementation by a single measurement followed by state preparation."
+        },
+        "zh": {
+          "statement": "每一对相容的测量并制备量子信道都能成为某个测量并制备信道的边缘信道吗？证明 Girard、Plávala 和 Sikora 得出的否定结论。\n\n证明存在非零有限维复希尔伯特空间 $X$、$Y_1$ 和 $Y_2$，以及两条测量并制备信道 $\\Phi_1\\colon\\mathcal L(X)\\to\\mathcal L(Y_1)$ 和 $\\Phi_2\\colon\\mathcal L(X)\\to\\mathcal L(Y_2)$，满足以下条件。\n\n1. 存在量子信道 $\\Gamma\\colon\\mathcal L(X)\\to\\mathcal L(Y_1\\otimes Y_2)$，对每个 $A\\in\\mathcal L(X)$ 均有\n   $$\n   \\operatorname{Tr}_{Y_2}\\bigl(\\Gamma(A)\\bigr)=\\Phi_1(A),\\qquad\n   \\operatorname{Tr}_{Y_1}\\bigl(\\Gamma(A)\\bigr)=\\Phi_2(A).\n   $$\n2. 每一条以这两条信道为边缘信道的量子信道 $\\Gamma$ 都不属于测量并制备信道。",
+          "title": "相容的测量并制备信道可以没有测量并制备的联合信道",
+          "value": "这个反例表明，即使两条测量并制备信道有联合信道，也可能无法通过一次测量和随后的状态制备来实现这两条信道的联合操作。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Mark Girard",
+          "Martin Plávala",
+          "Jamie Sikora"
+        ],
+        "locator": "The opening of Section Four on page sixteen poses the question. Example Fifteen in Subsection Four point Three, pages eighteen through twenty, proves the counterexample.",
+        "path": "README.md",
+        "prior_credit": "Mark Girard, Martin Plávala and Jamie Sikora posed the question and proved the counterexample for qubit input and output spaces in Example Fifteen.",
+        "revision": "5c1327820ea57289f2e97b41b94cc31b5bcc7957",
+        "sha256": "bae4cd58114816bbe9701c0e902e22fa4b0968e06e909cd5210d7b99eb91b49c"
+      },
+      "state": "preparing",
+      "target_digest": "1c489091013dadb4e48e3a723cc65ae78cee46ddbedfa4151c6e73706e07d544"
+    }
+  }
 }
